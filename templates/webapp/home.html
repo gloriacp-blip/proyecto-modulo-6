@@ -1,0 +1,24 @@
+{% extends 'webapp/base.html' %}
+{% block title %}Catálogo | CineBodega{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ headline }}</h1>
+  <p class="muted">{{ subheadline }}</p>
+
+  <div class="tiles">
+    {% for m in items %}
+      <a class="tile tile-link" href="{% url 'webapp:item' m.slug %}">
+        <h3>{{ m.emoji }} {{ m.title }}</h3>
+        <p class="muted">{{ m.year }} • {{ m.genre }}</p>
+        <p>{{ m.desc }}</p>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="actions">
+    <a class="btn primary" href="{% url 'webapp:contacto' %}">Enviar recomendación</a>
+    <a class="btn" href="{% url 'webapp:acerca' %}">Conócenos</a>
+  </div>
+</section>
+{% endblock %}

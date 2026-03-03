@@ -1,0 +1,21 @@
+{% extends 'webapp/base.html' %}
+{% block title %}Detalle | CineBodega{% endblock %}
+
+{% block content %}
+<section class="card">
+  {% if item %}
+    <h1>{{ item.emoji }} {{ item.title }}</h1>
+    <p class="muted">{{ item.year }} • {{ item.genre }}</p>
+    <p>{{ item.desc }}</p>
+
+    <div class="actions">
+      <a class="btn" href="{% url 'webapp:home' %}">← Volver al catálogo</a>
+      <a class="btn primary" href="{% url 'webapp:contacto' %}">Recomendar otra</a>
+    </div>
+  {% else %}
+    <h1>Película no encontrada</h1>
+    <p class="muted">El enlace no existe en el catálogo.</p>
+    <a class="btn" href="{% url 'webapp:home' %}">Volver</a>
+  {% endif %}
+</section>
+{% endblock %}

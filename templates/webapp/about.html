@@ -1,0 +1,16 @@
+{% extends 'webapp/base.html' %}
+{% block title %}Acerca | CineBodega{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>Acerca</h1>
+  <p class="muted">{{ mission }}</p>
+
+  <h2 class="h2">Equipo</h2>
+  <ul class="list">
+    {% for p in team %}
+      <li><strong>{{ p.name }}</strong> — {{ p.role }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'webapp/base.html' %}
+{% block title %}Servicio | Alke Web{% endblock %}
+
+{% block content %}
+<section class="card">
+  {% if service %}
+    <h1>{{ service.icon }} {{ service.title }}</h1>
+    <p class="muted">{{ service.desc }}</p>
+    <p>Esta página se genera desde datos definidos en <code>views.py</code> (contenido dinámico).</p>
+  {% else %}
+    <h1>Servicio no encontrado</h1>
+    <p class="muted">El slug ingresado no existe.</p>
+  {% endif %}
+
+  <div class="actions">
+    <a class="btn" href="{% url 'webapp:home' %}">Volver al inicio</a>
+    <a class="btn primary" href="{% url 'webapp:contacto' %}">Contactar</a>
+  </div>
+</section>
+{% endblock %}
